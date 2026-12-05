@@ -9,7 +9,7 @@ import { site, team, flagship, traction } from "../data/site";
 const company = [
   { label: "Registered name", value: site.legalName },
   { label: "Company number", value: site.registration, href: site.certificate, doc: "Certificate of Incorporation (PDF)" },
-  { label: "Incorporated", value: `${site.incorporated}, Kenya` },
+  { label: "Incorporated", value: `${site.incorporated}, Kenya`, href: site.certificate, doc: "Certificate of Incorporation (PDF)" },
   { label: "Based in", value: site.location },
   { label: "Postal address", value: site.postal },
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
@@ -71,7 +71,10 @@ const principles = [
             <dt class="font-mono text-xs uppercase tracking-widest text-ink-soft">{c.label}</dt>
             <dd class="text-right font-medium">
               {c.doc
-                ? <a href={c.href} target="_blank" rel="noopener" title={c.doc} class="underline underline-offset-4 transition-colors hover:text-accent">{c.value}</a>
+                ? <a href={c.href} target="_blank" rel="noopener" title={`${c.doc}, opens in a new tab`} class="group transition-colors hover:text-accent">
+                    <span class="underline decoration-dashed decoration-1 decoration-ink-soft/60 underline-offset-[6px] transition-colors group-hover:decoration-accent">{c.value}</span>
+                    <span aria-hidden="true" class="ml-1 text-sm text-ink-soft transition-colors group-hover:text-accent">↗</span>
+                  </a>
                 : c.href ? <a href={c.href} class="transition-colors hover:text-accent">{c.value}</a> : c.value}
             </dd>
           </div>
