@@ -51,6 +51,19 @@
     font-size: 0.72rem;
     color: var(--color-ink-soft);
   }
+  /* Text link: a fine dashed underline, accent colour on hover. On an <a>, or
+     on a span inside an <a class="group"> when an arrow sits beside the text. */
+  .link-fine {
+    text-decoration: underline dashed 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-ink-soft) 60%, transparent);
+    text-underline-offset: 6px;
+    transition: color 150ms, text-decoration-color 150ms;
+  }
+  a.link-fine:hover,
+  a.group:hover .link-fine {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
   /* Dotted-grid background texture */
   .dotted-grid {
     background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
