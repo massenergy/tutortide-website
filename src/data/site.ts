@@ -4,6 +4,7 @@ export const site = {
   name: "Tutortide",
   legalName: "Tutortide Limited",
   registration: "PVT-LRUMRDVR",   // Certificate of Incorporation, Registrar of Companies, Kenya
+  certificate: "/company/tutortide-limited-certificate-of-incorporation.pdf",
   incorporated: "29 October 2024",
   domain: "https://tutortide.online",
   email: "info@tutortide.online",
